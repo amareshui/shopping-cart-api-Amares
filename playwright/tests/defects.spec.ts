@@ -1,5 +1,5 @@
 // ชุดนี้ตรวจพฤติกรรมที่ควรเป็น และคาดว่าจะ fail จนกว่า API จะได้รับการแก้ไข
-// รายละเอียดอยู่ใน docs/defects.md
+// รายละเอียดอยู่ใน Docs-AI/defects.md
 import { test, expect, expectJson, expectRejected, PATH } from '../support/api'
 import { BICYCLE, DINNER_SET, SHIPPING_FEE, USER, orderBody, paymentBody } from '../support/data'
 

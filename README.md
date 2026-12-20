@@ -40,7 +40,7 @@ playwright/
   support/api.ts                                    ตัวเรียก API, การ login และตัวตรวจที่ใช้ร่วมกัน
   support/data.ts                                   ข้อมูลทดสอบ
   tests/*.spec.ts                                   test แยกตาม endpoint
-docs/
+Docs-AI/
   test-cases.md                                     การวิเคราะห์และรายการ test case
   defects.md                                        บั๊กที่พบและจุดที่สเปกไม่ชัดเจน
   AI-USAGE.md                                       การใช้ AI ร่วมทำงาน

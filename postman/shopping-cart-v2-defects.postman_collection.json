@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "6f0c1c1e-7b52-4a0e-9d3b-2f6a51c0a202",
     "name": "Shopping Cart API V.2 - Defects",
-    "description": "ชุดนี้คาดว่าจะ fail จนกว่า API จะได้รับการแก้ไข รายละเอียดอยู่ใน docs/defects.md",
+    "description": "ชุดนี้คาดว่าจะ fail จนกว่า API จะได้รับการแก้ไข รายละเอียดอยู่ใน Docs-AI/defects.md",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
