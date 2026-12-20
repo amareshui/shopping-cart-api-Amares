@@ -1,0 +1,21 @@
+{
+  "name": "shopping-cart-api-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API tests for Shopping Cart API Spec V.2 (Postman + Playwright)",
+  "scripts": {
+    "test": "npm run test:postman && npm run test:playwright",
+    "test:postman": "newman run postman/shopping-cart-v2.postman_collection.json -e postman/sck.postman_environment.json -r cli,junit --reporter-junit-export reports/newman-regression.xml",
+    "test:playwright": "playwright test --project=regression",
+    "defects:postman": "newman run postman/shopping-cart-v2-defects.postman_collection.json -e postman/sck.postman_environment.json -r cli,junit --reporter-junit-export reports/newman-defects.xml",
+    "defects:playwright": "playwright test --project=defects",
+    "report": "playwright show-report reports/playwright",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "newman": "^6.2.3",
+    "typescript": "^7.1.2"
+  }
+}

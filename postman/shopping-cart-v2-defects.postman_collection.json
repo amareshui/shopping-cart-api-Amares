@@ -1,0 +1,630 @@
+{
+  "info": {
+    "_postman_id": "6f0c1c1e-7b52-4a0e-9d3b-2f6a51c0a202",
+    "name": "Shopping Cart API V.2 - Defects",
+    "description": "ชุดนี้คาดว่าจะ fail จนกว่า API จะได้รับการแก้ไข รายละเอียดอยู่ใน docs/defects.md",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "BUG-01 ต้องปฏิเสธรหัสผ่านที่ผิด",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user\": \"{{username}}\",\n  \"password\": \"wrong\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "BUG-02 ต้องปฏิเสธรหัสสินค้าที่ไม่มีในระบบ",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/product/999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "product",
+            "999999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "BUG-03 ยอดรวมสินค้ารหัส 1 จำนวน 1 ชิ้น",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+              "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+              "pm.test('total_price ต้องเป็น 121.95', () => {",
+              "    pm.expect(pm.response.json().total_price).to.be.closeTo(121.95, 0.001)",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/order",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "order"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cart\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 1\n    }\n  ],\n  \"shipping_method\": \"Kerry\",\n  \"shipping_address\": \"405/37 ถ.มหิดล\",\n  \"shipping_sub_district\": \"ท่าศาลา\",\n  \"shipping_district\": \"เมือง\",\n  \"shipping_province\": \"เชียงใหม่\",\n  \"shipping_zip_code\": \"50000\",\n  \"recipient_name\": \"ณัฐญา ชุติบุตร\",\n  \"recipient_phone_number\": \"0970809292\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "BUG-04 ยอดรวมสินค้ารหัส 2 จำนวน 2 ชิ้น",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+              "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+              "pm.test('total_price ต้องเป็น 27.9', () => {",
+              "    pm.expect(pm.response.json().total_price).to.be.closeTo(27.9, 0.001)",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/order",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "order"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cart\": [\n    {\n      \"product_id\": 2,\n      \"quantity\": 2\n    }\n  ],\n  \"shipping_method\": \"Kerry\",\n  \"shipping_address\": \"405/37 ถ.มหิดล\",\n  \"shipping_sub_district\": \"ท่าศาลา\",\n  \"shipping_district\": \"เมือง\",\n  \"shipping_province\": \"เชียงใหม่\",\n  \"shipping_zip_code\": \"50000\",\n  \"recipient_name\": \"ณัฐญา ชุติบุตร\",\n  \"recipient_phone_number\": \"0970809292\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "BUG-05 ยอดรวมสินค้า 2 รายการ",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+              "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+              "pm.test('total_price ต้องเป็น 134.9', () => {",
+              "    pm.expect(pm.response.json().total_price).to.be.closeTo(134.9, 0.001)",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/order",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "order"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cart\": [\n    {\n      \"product_id\": 2,\n      \"quantity\": 1\n    },\n    {\n      \"product_id\": 1,\n      \"quantity\": 1\n    }\n  ],\n  \"shipping_method\": \"Kerry\",\n  \"shipping_address\": \"405/37 ถ.มหิดล\",\n  \"shipping_sub_district\": \"ท่าศาลา\",\n  \"shipping_district\": \"เมือง\",\n  \"shipping_province\": \"เชียงใหม่\",\n  \"shipping_zip_code\": \"50000\",\n  \"recipient_name\": \"ณัฐญา ชุติบุตร\",\n  \"recipient_phone_number\": \"0970809292\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "BUG-06 ต้องปฏิเสธจำนวนสินค้า 0 ชิ้น",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/order",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "order"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cart\": [\n    {\n      \"product_id\": 2,\n      \"quantity\": 0\n    }\n  ],\n  \"shipping_method\": \"Kerry\",\n  \"shipping_address\": \"405/37 ถ.มหิดล\",\n  \"shipping_sub_district\": \"ท่าศาลา\",\n  \"shipping_district\": \"เมือง\",\n  \"shipping_province\": \"เชียงใหม่\",\n  \"shipping_zip_code\": \"50000\",\n  \"recipient_name\": \"ณัฐญา ชุติบุตร\",\n  \"recipient_phone_number\": \"0970809292\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "BUG-07 ต้องปฏิเสธเมื่อไม่มีที่อยู่จัดส่ง",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/order",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "order"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cart\": [\n    {\n      \"product_id\": 2,\n      \"quantity\": 1\n    }\n  ],\n  \"shipping_method\": \"Kerry\",\n  \"shipping_sub_district\": \"ท่าศาลา\",\n  \"shipping_district\": \"เมือง\",\n  \"shipping_province\": \"เชียงใหม่\",\n  \"shipping_zip_code\": \"50000\",\n  \"recipient_name\": \"ณัฐญา ชุติบุตร\",\n  \"recipient_phone_number\": \"0970809292\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "BUG-08 ต้องปฏิเสธเลขบัตรที่ผิดรูปแบบ",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/confirmPayment",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "confirmPayment"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": 8004359122,\n  \"payment_type\": \"credit\",\n  \"type\": \"visa\",\n  \"card_number\": \"123\",\n  \"cvv\": \"752\",\n  \"expired_month\": 7,\n  \"expired_year\": 20,\n  \"card_name\": \"Karnwat Wongudom\",\n  \"total_price\": 14.95\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "BUG-09 ต้องปฏิเสธเมื่อไม่มี CVV",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/confirmPayment",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "confirmPayment"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": 8004359122,\n  \"payment_type\": \"credit\",\n  \"type\": \"visa\",\n  \"card_number\": \"4719700591590995\",\n  \"expired_month\": 7,\n  \"expired_year\": 20,\n  \"card_name\": \"Karnwat Wongudom\",\n  \"total_price\": 14.95\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "BUG-10 ต้องปฏิเสธยอดชำระที่ไม่ตรงกับคำสั่งซื้อ",
+      "item": [
+        {
+          "name": "BUG-10.1 เตรียมคำสั่งซื้อ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+                  "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+                  "pm.test('order_id เป็นจำนวนเต็มบวก', () => {",
+                  "    const body = pm.response.json()",
+                  "    pm.expect(Number.isInteger(body.order_id)).to.equal(true)",
+                  "    pm.expect(body.order_id).to.be.above(0)",
+                  "})",
+                  "pm.test('total_price เป็น 14.95', () => {",
+                  "    pm.expect(pm.response.json().total_price).to.equal(14.95)",
+                  "})",
+                  "pm.collectionVariables.set('orderId', pm.response.json().order_id)"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "order"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cart\": [\n    {\n      \"product_id\": 2,\n      \"quantity\": 1\n    }\n  ],\n  \"shipping_method\": \"Kerry\",\n  \"shipping_address\": \"405/37 ถ.มหิดล\",\n  \"shipping_sub_district\": \"ท่าศาลา\",\n  \"shipping_district\": \"เมือง\",\n  \"shipping_province\": \"เชียงใหม่\",\n  \"shipping_zip_code\": \"50000\",\n  \"recipient_name\": \"ณัฐญา ชุติบุตร\",\n  \"recipient_phone_number\": \"0970809292\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "BUG-10.2 ชำระเงินด้วยยอด 1 บาท",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/confirmPayment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "confirmPayment"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": {{orderId}},\n  \"payment_type\": \"credit\",\n  \"type\": \"visa\",\n  \"card_number\": \"4719700591590995\",\n  \"cvv\": \"752\",\n  \"expired_month\": 7,\n  \"expired_year\": 20,\n  \"card_name\": \"Karnwat Wongudom\",\n  \"total_price\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// ถ้ายังไม่มี token ให้ login ก่อน เพื่อให้กดส่ง request ใดก็ได้เดี่ยว ๆ",
+          "if (!pm.collectionVariables.get('token')) {",
+          "    pm.sendRequest({",
+          "        url: pm.variables.get('baseUrl') + '/api/auth/login',",
+          "        method: 'POST',",
+          "        header: { Accept: 'application/json', 'Content-Type': 'application/json' },",
+          "        body: { mode: 'raw', raw: JSON.stringify({ user: pm.variables.get('username'), password: pm.variables.get('password') }) }",
+          "    }, (error, response) => {",
+          "        if (error || response.code !== 200) throw new Error('login เพื่อเตรียม token ไม่สำเร็จ')",
+          "        pm.collectionVariables.set('token', response.json().token)",
+          "    })",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://shopping.sck.co.th",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "john",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "password",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "productPrice",
+      "value": "12.95",
+      "type": "string"
+    },
+    {
+      "key": "orderId",
+      "value": "8004359122",
+      "type": "string"
+    },
+    {
+      "key": "totalPrice",
+      "value": "14.95",
+      "type": "string"
+    }
+  ]
+}

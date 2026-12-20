@@ -1,0 +1,1361 @@
+{
+  "info": {
+    "_postman_id": "6f0c1c1e-7b52-4a0e-9d3b-2f6a51c0a201",
+    "name": "Shopping Cart API V.2 - Regression",
+    "description": "ชุดทดสอบตาม API Spec V.2 ทุกข้อควรผ่าน",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Login",
+      "item": [
+        {
+          "name": "LOGIN-01 login สำเร็จ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+                  "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+                  "pm.test('ได้ token', () => {",
+                  "    const body = pm.response.json()",
+                  "    pm.expect(body.token).to.be.a('string').and.not.be.empty",
+                  "    pm.collectionVariables.set('token', body.token)",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOGIN-02 ชื่อผู้ใช้ที่ไม่มีในระบบ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": \"unknown\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOGIN-03 ไม่ส่งรหัสผ่าน",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": \"{{username}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOGIN-04 JSON ผิดรูปแบบ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user\":",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 Product List",
+      "item": [
+        {
+          "name": "LIST-01 ดูรายการสินค้าสำเร็จ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+                  "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+                  "pm.test('ข้อมูลตรงตามสเปก', () => {",
+                  "    pm.expect(pm.response.json()).to.eql({\"total\":2,\"products\":[{\"id\":1,\"product_name\":\"Balance Training Bicycle\",\"product_price\":119.95,\"product_image\":\"/Balance_Training_Bicycle.png\"},{\"id\":2,\"product_name\":\"43 Piece dinner Set\",\"product_price\":12.95,\"product_image\":\"/43_Piece_dinner_Set.png\"}]})",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/product",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "product"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LIST-02 ไม่ส่ง token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/product",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "product"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LIST-03 token ไม่ถูกต้อง",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/product",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "product"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "invalid-token",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 Product Detail",
+      "item": [
+        {
+          "name": "DETAIL-01 ดูสินค้ารหัส 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+                  "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+                  "pm.test('ข้อมูลตรงตามสเปก', () => {",
+                  "    pm.expect(pm.response.json()).to.eql({\"id\":\"2\",\"product_name\":\"43 Piece dinner Set\",\"product_price\":12.95,\"product_image\":\"/43_Piece_dinner_Set.png\",\"quantity\":\"10\",\"product_brand\":\"CoolKidz\"})",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/product/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "product",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DETAIL-02 ดูสินค้ารหัส 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+                  "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+                  "pm.test('ข้อมูลตรงตามสเปก', () => {",
+                  "    pm.expect(pm.response.json()).to.eql({\"id\":\"1\",\"product_name\":\"Balance Training Bicycle\",\"product_price\":119.95,\"product_image\":\"/Balance_Training_Bicycle.png\",\"quantity\":\"5\",\"product_brand\":\"SportsFun\"})",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/product/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "product",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DETAIL-03 รหัสสินค้าไม่ใช่ตัวเลข",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/product/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "product",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DETAIL-04 ไม่ส่ง token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/product/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "product",
+                "2"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 Submit Order",
+      "item": [
+        {
+          "name": "ORDER-01 สั่งซื้อสำเร็จ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+                  "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+                  "pm.test('order_id เป็นจำนวนเต็มบวก', () => {",
+                  "    const body = pm.response.json()",
+                  "    pm.expect(Number.isInteger(body.order_id)).to.equal(true)",
+                  "    pm.expect(body.order_id).to.be.above(0)",
+                  "})",
+                  "pm.test('total_price เป็น 14.95', () => {",
+                  "    pm.expect(pm.response.json().total_price).to.equal(14.95)",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "order"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cart\": [\n    {\n      \"product_id\": 2,\n      \"quantity\": 1\n    }\n  ],\n  \"shipping_method\": \"Kerry\",\n  \"shipping_address\": \"405/37 ถ.มหิดล\",\n  \"shipping_sub_district\": \"ท่าศาลา\",\n  \"shipping_district\": \"เมือง\",\n  \"shipping_province\": \"เชียงใหม่\",\n  \"shipping_zip_code\": \"50000\",\n  \"recipient_name\": \"ณัฐญา ชุติบุตร\",\n  \"recipient_phone_number\": \"0970809292\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ORDER-02 ไม่ส่ง token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "order"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cart\": [\n    {\n      \"product_id\": 2,\n      \"quantity\": 1\n    }\n  ],\n  \"shipping_method\": \"Kerry\",\n  \"shipping_address\": \"405/37 ถ.มหิดล\",\n  \"shipping_sub_district\": \"ท่าศาลา\",\n  \"shipping_district\": \"เมือง\",\n  \"shipping_province\": \"เชียงใหม่\",\n  \"shipping_zip_code\": \"50000\",\n  \"recipient_name\": \"ณัฐญา ชุติบุตร\",\n  \"recipient_phone_number\": \"0970809292\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ORDER-03 ตะกร้าว่าง",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "order"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cart\": [],\n  \"shipping_method\": \"Kerry\",\n  \"shipping_address\": \"405/37 ถ.มหิดล\",\n  \"shipping_sub_district\": \"ท่าศาลา\",\n  \"shipping_district\": \"เมือง\",\n  \"shipping_province\": \"เชียงใหม่\",\n  \"shipping_zip_code\": \"50000\",\n  \"recipient_name\": \"ณัฐญา ชุติบุตร\",\n  \"recipient_phone_number\": \"0970809292\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ORDER-04 ไม่ส่งตะกร้า",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "order"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shipping_method\": \"Kerry\",\n  \"shipping_address\": \"405/37 ถ.มหิดล\",\n  \"shipping_sub_district\": \"ท่าศาลา\",\n  \"shipping_district\": \"เมือง\",\n  \"shipping_province\": \"เชียงใหม่\",\n  \"shipping_zip_code\": \"50000\",\n  \"recipient_name\": \"ณัฐญา ชุติบุตร\",\n  \"recipient_phone_number\": \"0970809292\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ORDER-05 JSON ผิดรูปแบบ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "order"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"cart\":",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 Confirm Payment",
+      "item": [
+        {
+          "name": "PAY-01 ชำระเงินสำเร็จ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+                  "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+                  "pm.test('order_id ตรงกับที่ส่งไป', () => {",
+                  "    pm.expect(pm.response.json().order_id).to.equal(8004359122)",
+                  "})",
+                  "pm.test('มีผู้ขนส่ง เลขติดตาม และวันเวลาชำระเงิน', () => {",
+                  "    const body = pm.response.json()",
+                  "    pm.expect(body.shipping).to.equal('Kerry')",
+                  "    pm.expect(body.tracking_id).to.match(/^\\d+$/)",
+                  "    pm.expect(body.payment_date).to.match(/^\\d{1,2}\\/\\d{1,2}\\/\\d{4} \\d{2}:\\d{2}:\\d{2}$/)",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/confirmPayment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "confirmPayment"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": 8004359122,\n  \"payment_type\": \"credit\",\n  \"type\": \"visa\",\n  \"card_number\": \"4719700591590995\",\n  \"cvv\": \"752\",\n  \"expired_month\": 7,\n  \"expired_year\": 20,\n  \"card_name\": \"Karnwat Wongudom\",\n  \"total_price\": 14.95\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PAY-02 ไม่ส่ง token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/confirmPayment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "confirmPayment"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": 8004359122,\n  \"payment_type\": \"credit\",\n  \"type\": \"visa\",\n  \"card_number\": \"4719700591590995\",\n  \"cvv\": \"752\",\n  \"expired_month\": 7,\n  \"expired_year\": 20,\n  \"card_name\": \"Karnwat Wongudom\",\n  \"total_price\": 14.95\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PAY-03 ไม่ส่งเลขคำสั่งซื้อ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/confirmPayment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "confirmPayment"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payment_type\": \"credit\",\n  \"type\": \"visa\",\n  \"card_number\": \"4719700591590995\",\n  \"cvv\": \"752\",\n  \"expired_month\": 7,\n  \"expired_year\": 20,\n  \"card_name\": \"Karnwat Wongudom\",\n  \"total_price\": 14.95\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PAY-04 ไม่ส่งยอดรวม",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/confirmPayment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "confirmPayment"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": 8004359122,\n  \"payment_type\": \"credit\",\n  \"type\": \"visa\",\n  \"card_number\": \"4719700591590995\",\n  \"cvv\": \"752\",\n  \"expired_month\": 7,\n  \"expired_year\": 20,\n  \"card_name\": \"Karnwat Wongudom\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PAY-05 JSON ผิดรูปแบบ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ระบบปฏิเสธด้วยรหัส 4xx', () => pm.expect(pm.response.code).to.be.within(400, 499))"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/confirmPayment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "confirmPayment"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"order_id\":",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 E2E-01 Checkout Flow",
+      "item": [
+        {
+          "name": "E2E-01.1 login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+                  "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+                  "pm.test('เก็บ token ไว้ใช้ต่อ', () => {",
+                  "    const body = pm.response.json()",
+                  "    pm.expect(body.token).to.be.a('string').and.not.be.empty",
+                  "    pm.collectionVariables.set('token', body.token)",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "E2E-01.2 เลือกสินค้าจากรายการ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+                  "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+                  "pm.test('พบสินค้า 43 Piece dinner Set', () => {",
+                  "    const product = pm.response.json().products.find(p => p.product_name === '43 Piece dinner Set')",
+                  "    pm.expect(product).to.exist",
+                  "    pm.collectionVariables.set('productId', product.id)",
+                  "    pm.collectionVariables.set('productPrice', product.product_price)",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/product",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "product"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "E2E-01.3 ดูรายละเอียดสินค้า",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+                  "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+                  "pm.test('ชื่อและราคาตรงกับรายการสินค้า', () => {",
+                  "    const body = pm.response.json()",
+                  "    pm.expect(body.product_name).to.equal('43 Piece dinner Set')",
+                  "    pm.expect(body.product_price).to.equal(Number(pm.collectionVariables.get('productPrice')))",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/product/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "product",
+                "{{productId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "E2E-01.4 สั่งซื้อ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+                  "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+                  "pm.test('ยอดรวมเท่ากับราคาสินค้าบวกค่าจัดส่ง 2 และเก็บเลขคำสั่งซื้อ', () => {",
+                  "    const body = pm.response.json()",
+                  "    pm.expect(body.order_id).to.be.above(0)",
+                  "    pm.expect(body.total_price).to.be.closeTo(Number(pm.collectionVariables.get('productPrice')) + 2, 0.001)",
+                  "    pm.collectionVariables.set('orderId', body.order_id)",
+                  "    pm.collectionVariables.set('totalPrice', body.total_price)",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "order"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cart\": [\n    {\n      \"product_id\": {{productId}},\n      \"quantity\": 1\n    }\n  ],\n  \"shipping_method\": \"Kerry\",\n  \"shipping_address\": \"405/37 ถ.มหิดล\",\n  \"shipping_sub_district\": \"ท่าศาลา\",\n  \"shipping_district\": \"เมือง\",\n  \"shipping_province\": \"เชียงใหม่\",\n  \"shipping_zip_code\": \"50000\",\n  \"recipient_name\": \"ณัฐญา ชุติบุตร\",\n  \"recipient_phone_number\": \"0970809292\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "E2E-01.5 ชำระเงิน",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status code เป็น 200', () => pm.response.to.have.status(200))",
+                  "pm.test('Content-Type เป็น application/json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'))",
+                  "pm.test('order_id ตรงกับที่ส่งไป', () => {",
+                  "    pm.expect(pm.response.json().order_id).to.equal(Number(pm.collectionVariables.get('orderId')))",
+                  "})",
+                  "pm.test('มีผู้ขนส่ง เลขติดตาม และวันเวลาชำระเงิน', () => {",
+                  "    const body = pm.response.json()",
+                  "    pm.expect(body.shipping).to.equal('Kerry')",
+                  "    pm.expect(body.tracking_id).to.match(/^\\d+$/)",
+                  "    pm.expect(body.payment_date).to.match(/^\\d{1,2}\\/\\d{1,2}\\/\\d{4} \\d{2}:\\d{2}:\\d{2}$/)",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/confirmPayment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "confirmPayment"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": {{orderId}},\n  \"payment_type\": \"credit\",\n  \"type\": \"visa\",\n  \"card_number\": \"4719700591590995\",\n  \"cvv\": \"752\",\n  \"expired_month\": 7,\n  \"expired_year\": 20,\n  \"card_name\": \"Karnwat Wongudom\",\n  \"total_price\": {{totalPrice}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// ถ้ายังไม่มี token ให้ login ก่อน เพื่อให้กดส่ง request ใดก็ได้เดี่ยว ๆ",
+          "if (!pm.collectionVariables.get('token')) {",
+          "    pm.sendRequest({",
+          "        url: pm.variables.get('baseUrl') + '/api/auth/login',",
+          "        method: 'POST',",
+          "        header: { Accept: 'application/json', 'Content-Type': 'application/json' },",
+          "        body: { mode: 'raw', raw: JSON.stringify({ user: pm.variables.get('username'), password: pm.variables.get('password') }) }",
+          "    }, (error, response) => {",
+          "        if (error || response.code !== 200) throw new Error('login เพื่อเตรียม token ไม่สำเร็จ')",
+          "        pm.collectionVariables.set('token', response.json().token)",
+          "    })",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://shopping.sck.co.th",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "john",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "password",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "productPrice",
+      "value": "12.95",
+      "type": "string"
+    },
+    {
+      "key": "orderId",
+      "value": "8004359122",
+      "type": "string"
+    },
+    {
+      "key": "totalPrice",
+      "value": "14.95",
+      "type": "string"
+    }
+  ]
+}
